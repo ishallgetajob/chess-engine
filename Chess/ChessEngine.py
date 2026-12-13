@@ -407,6 +407,38 @@ class GameState:
                 return m
         return None
 
+    def san(self, m):
+        """Standard Algebraic Notation (e.g. 'Nbd7', 'exd5', 'O-O', 'e8=Q+') for a legal move."""
+        if m.castle:
+            s = "O-O" if m.ec == 6 else "O-O-O"
+        else:
+            t = m.piece_moved[1]
+            dest = square_name(m.er, m.ec)
+            capture = "x" if m.is_capture() else ""
+            if t == "P":
+                s = (FILES[m.sc] if capture else "") + capture + dest
+                if m.promotion:
+                    s += "=" + m.promotion
+            else:
+                # Disambiguate when another piece of the same type can reach the same square.
+                rivals = [o for o in self.get_legal_moves()
+                          if o.piece_moved == m.piece_moved and (o.er, o.ec) == (m.er, m.ec)
+                          and (o.sr, o.sc) != (m.sr, m.sc)]
+                hint = ""
+                if rivals:
+                    if all(o.sc != m.sc for o in rivals):
+                        hint = FILES[m.sc]
+                    elif all(o.sr != m.sr for o in rivals):
+                        hint = str(8 - m.sr)
+                    else:
+                        hint = square_name(m.sr, m.sc)
+                s = t + hint + capture + dest
+        self.make_move(m)
+        if self.in_check():
+            s += "#" if not self.get_legal_moves() else "+"
+        self.undo_move()
+        return s
+
     # -------------------------------------------------------------- game end
 
     def insufficient_material(self):

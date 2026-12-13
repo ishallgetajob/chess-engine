@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chess-engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="board-col">
+      <div class="player" id="player-top"></div>
+      <div class="board-row">
+        <div class="evalbar" id="evalbar" title="Engine evaluation"><div class="fill" id="eval-fill"></div></div>
+        <div class="board-frame">
+          <div class="board" id="board"></div>
+          <div class="promo" id="promo" hidden>
+            <div class="promo-box">
+              <p>Promote to</p>
+              <div class="choices"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="player" id="player-bottom"></div>
+    </section>
+
+    <aside class="panel">
+      <header>
+        <h1>chess-engine</h1>
+        <p class="sub">Alpha–beta search, written in Python</p>
+      </header>
+
+      <div class="status" id="status"></div>
+
+      <div class="controls">
+        <div class="btn-row">
+          <button id="new-white" class="primary">New game as White</button>
+          <button id="new-black">as Black</button>
+        </div>
+        <div class="btn-row">
+          <button id="undo">Undo</button>
+          <button id="flip">Flip board</button>
+          <button id="move-now">Move now</button>
+        </div>
+        <label class="think">
+          Engine thinks for
+          <select id="think">
+            <option value="0.5">0.5 s</option>
+            <option value="1">1 s</option>
+            <option value="2">2 s</option>
+            <option value="5">5 s</option>
+            <option value="10">10 s</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="card">
+        <h2>Engine</h2>
+        <div class="engine">
+          <div class="eval-text" id="eval-text">0.00</div>
+          <div class="engine-detail">
+            <div class="stats" id="engine-stats">Waiting for the first move</div>
+            <div class="pv" id="engine-pv"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card moves-card">
+        <h2>Moves</h2>
+        <div class="moves" id="moves"></div>
+      </section>
+
+      <div class="fen-row">
+        <input id="fen" readonly aria-label="FEN of the current position">
+        <button id="copy-fen">Copy FEN</button>
+      </div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
